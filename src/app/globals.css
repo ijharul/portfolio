@@ -16,6 +16,9 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --color-accent-foreground: var(--accent-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
   --color-highlight: var(--highlight);
   --color-highlight-soft: var(--highlight-soft);
 
@@ -26,42 +29,46 @@
 
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --surface: #f8fafc;
+  --background: #f5f4f0;
+  --surface: #eceae3;
   --surface-elevated: #ffffff;
-  --surface-hover: #f1f5f9;
-  --foreground: #0f172a;
-  --muted: #475569;
-  --subtle: #64748b;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: #eff6ff;
+  --surface-hover: #e5e2d9;
+  --foreground: #141413;
+  --muted: #4c4b47;
+  --subtle: #6e6c66;
+  --border: #dfdcd3;
+  --border-strong: #c7c3b8;
+  --accent: #d94826;
+  --accent-hover: #be3b1c;
+  --accent-soft: #fae9e3;
   --accent-foreground: #ffffff;
-  --accent-glow: rgba(37, 99, 235, 0.08);
-  --highlight: #b45309;
-  --highlight-soft: #fef3c7;
+  --ink: #141413;
+  --ink-foreground: #f5f4f0;
+  --ink-muted: #a6a49d;
+  --highlight: #a86408;
+  --highlight-soft: #f7ecd9;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --background: #090c10;
-  --surface: #0f141b;
-  --surface-elevated: #141b24;
-  --surface-hover: #1b2430;
-  --foreground: #f8fafc;
-  --muted: #94a3b8;
-  --subtle: #748499;
-  --border: #1e293b;
-  --border-strong: #334155;
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.14);
+  --background: #111110;
+  --surface: #181816;
+  --surface-elevated: #20201d;
+  --surface-hover: #292925;
+  --foreground: #f4f2ee;
+  --muted: #a9a69f;
+  --subtle: #848179;
+  --border: #2c2b27;
+  --border-strong: #413f39;
+  --accent: #ee6341;
+  --accent-hover: #f57a5c;
+  --accent-soft: #2e1c17;
   --accent-foreground: #ffffff;
-  --accent-glow: rgba(59, 130, 246, 0.14);
-  --highlight: #f59e0b;
-  --highlight-soft: rgba(245, 158, 11, 0.14);
+  --ink: #1c1c19;
+  --ink-foreground: #f4f2ee;
+  --ink-muted: #9e9b93;
+  --highlight: #e5a94c;
+  --highlight-soft: #2c2315;
 }
 
 @layer base {
@@ -88,14 +95,6 @@
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
-}
-
-.hero-sheen {
-  background: radial-gradient(
-    ellipse 75% 45% at 50% -5%,
-    var(--accent-glow),
-    transparent 70%
-  );
 }
 
 @keyframes role-enter {

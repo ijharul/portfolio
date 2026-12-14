@@ -10,7 +10,7 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-border bg-surface/65">
+    <footer className="w-full border-t border-border bg-surface">
       <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-6 px-5 pt-10 pb-24 sm:px-8 md:flex-row md:items-center md:justify-between md:pb-10 lg:px-12">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
           <span className="font-display font-bold text-foreground">

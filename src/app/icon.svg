@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#2563eb" />
+  <rect width="64" height="64" rx="14" fill="#141413" />
+  <circle cx="51" cy="14" r="5" fill="#d94826" />
   <text
-    x="50%"
-    y="54%"
+    x="46%"
+    y="56%"
     dominant-baseline="middle"
     text-anchor="middle"
-    fill="#ffffff"
+    fill="#f5f4f0"
     font-family="ui-sans-serif, system-ui, -apple-system, sans-serif"
-    font-size="28"
+    font-size="26"
     font-weight="700"
     letter-spacing="-1"
   >IH</text>

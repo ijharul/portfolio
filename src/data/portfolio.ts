@@ -92,7 +92,7 @@ export const profile = {
     "Software Engineer Intern at YoForex, Kolkata — building the RTX5 algorithmic trading platform and Blog_Forge super-admin portal alongside scalable full-stack web apps. Open for internship and full-time roles.",
   bio: [
     "I engineer production full-stack applications, modular REST APIs, and scalable platforms — currently working as a Software Engineer Intern at YoForex in Kolkata on the RTX5 trading platform and the Blog_Forge blog-generation super-admin portal.",
-    "Backed by 350+ DSA and 60+ SQL problems solved on LeetCode alongside strong foundations in Java, C++, DBMS, and System Design, I focus on shipping clean, fast, dependable software.",
+    "Backed by 350+ DSA and 60+ SQL problems solved on LeetCode alongside strong CS foundations in Java, C++, DBMS, Operating Systems, and Computer Networks, I focus on shipping clean, fast, dependable software.",
   ],
   location: "Kolkata, West Bengal, India",
   shortLocation: "Kolkata, India",
@@ -311,7 +311,7 @@ export const skillGroups: SkillGroup[] = [
       "RBAC & bcrypt",
       "DSA & OOP",
       "DBMS & OS",
-      "System Design",
+      "Computer Networks",
       "Git & GitHub",
       "Docker",
       "Postman",

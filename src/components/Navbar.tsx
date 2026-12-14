@@ -89,7 +89,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/92 backdrop-blur-sm">
       <nav
         aria-label="Primary navigation"
         className="mx-auto flex h-16 w-full max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12"
@@ -98,9 +98,13 @@ export default function Navbar() {
           href="/"
           aria-label={`${profile.name} — Home`}
           onClick={() => setActiveSection("")}
-          className="font-display text-lg font-bold tracking-tight text-foreground transition-opacity hover:opacity-80 sm:text-xl"
+          className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight text-foreground transition-opacity hover:opacity-80 sm:text-xl"
         >
-          Ijharul<span className="text-accent">.</span>
+          <span>Ijharul</span>
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rounded-full bg-accent"
+          />
         </Link>
 
         <ul className="hidden items-center gap-7 md:flex">
@@ -127,14 +131,14 @@ export default function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <ThemeToggle />
 
           <a
             href={profile.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-border-strong hover:bg-surface sm:text-sm"
+            className="inline-flex items-center gap-1 rounded-lg border border-border-strong bg-surface-elevated px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-foreground sm:text-sm"
           >
             <span>Resume</span>
             <ArrowUpRight className="h-3.5 w-3.5 text-subtle" aria-hidden="true" />
@@ -143,9 +147,9 @@ export default function Navbar() {
           <a
             href="#contact"
             onClick={() => setActiveSection("contact")}
-            className="hidden items-center rounded-lg bg-accent px-4 py-1.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover md:inline-flex"
+            className="hidden items-center rounded-lg bg-ink px-4 py-1.5 text-sm font-semibold text-ink-foreground transition-opacity hover:opacity-90 md:inline-flex"
           >
-            Contact
+            Let&apos;s Talk
           </a>
         </div>
       </nav>
