@@ -81,18 +81,18 @@ export const metadata: Metadata = {
     description: profile.tagline,
     images: [
       {
-        url: profile.portrait,
-        width: 650,
-        height: 800,
-        alt: profile.name,
+        url: "/og-card.png",
+        width: 1200,
+        height: 630,
+        alt: `${profile.name} — ${profile.role}`,
       },
     ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: pageTitle,
     description: profile.tagline,
-    images: [profile.portrait],
+    images: ["/og-card.png"],
   },
   robots: {
     index: true,

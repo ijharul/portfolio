@@ -90,9 +90,9 @@ export const profile = {
     "SDE Intern @ YoForex",
   ],
   tagline:
-    "Software Engineer Intern at YoForex, Kolkata — building the RTX5 algorithmic trading platform and Blog_Forge super-admin portal alongside scalable full-stack web apps. Open for internship and full-time roles.",
+    "Software Engineer Intern at YoForex, Kolkata — building RXM_5 (the marketplace of RTX_5) and the Blog_Forge super-admin portal alongside scalable full-stack web apps. Open for internship and full-time roles.",
   bio: [
-    "I engineer production full-stack applications, modular REST APIs, and scalable platforms — currently working as a Software Engineer Intern at YoForex in Kolkata on the RTX5 trading platform and the Blog_Forge blog-generation super-admin portal.",
+    "I engineer production full-stack applications, modular REST APIs, and scalable platforms — currently working as a Software Engineer Intern at YoForex in Kolkata on RXM_5 (the marketplace of RTX_5) and the Blog_Forge blog-generation super-admin portal.",
     "Backed by 350+ DSA and 60+ SQL problems solved on LeetCode alongside strong CS foundations in Java, C++, DBMS, Operating Systems, and Computer Networks, I focus on shipping clean, fast, dependable software.",
   ],
   location: "Kolkata, West Bengal, India",
@@ -155,22 +155,22 @@ export const experiences: ExperienceItem[] = [
     type: "Internship",
     current: true,
     summary:
-      "Shipping production web platforms at YoForex across two core systems: the RTX5 algorithmic trading platform and the Blog_Forge blog-generation super-admin portal.",
+      "Shipping production web platforms at YoForex across two core systems: RXM_5 (the marketplace of RTX_5) and the Blog_Forge blog-generation super-admin portal.",
     highlights: [
-      "Building RTX5, an algorithmic trading platform & marketplace supporting Expert Advisors (trading robots), technical indicators, and signal workflows.",
+      "Building RXM_5, the dedicated marketplace of RTX_5 supporting Expert Advisors (trading robots), technical indicators, and signal listings.",
       "Maintained Blog_Forge, a blog-generation super-admin portal for multi-site monitoring, publishing pipelines, and issue tracking.",
       "Engineered dynamic action controls (like, edit, publish), administrative views, and end-to-end REST API state synchronization.",
     ],
     products: [
       {
-        name: "RTX5",
-        tagline: "Algorithmic Trading Platform & Marketplace",
+        name: "RXM_5",
+        tagline: "Marketplace of RTX_5",
         status: "Current Project",
         description:
-          "Building full-stack modules for an algorithmic trading ecosystem centered on Expert Advisors (trading robots), custom technical indicators, trading signals, and marketplace discovery.",
+          "Building full-stack marketplace modules for RXM_5 — the dedicated marketplace of RTX_5 — powering discovery, listings, and workflows for Expert Advisors (trading robots), custom technical indicators, and trading signals.",
         highlights: [
-          "Developing marketplace views and catalog flows for trading robots (EAs), indicators, and strategy tools.",
-          "Implementing trader account dashboards, signal subscriptions, and responsive UI workflows.",
+          "Developing RXM_5 marketplace views, storefronts, and catalog discovery flows for RTX_5 trading robots (EAs), indicators, and strategy tools.",
+          "Implementing user dashboards, marketplace listings, signal subscriptions, and responsive UI workflows.",
           "Integrating modular REST APIs, role-based access control, and scalable backend models.",
         ],
         stack: [
@@ -178,8 +178,8 @@ export const experiences: ExperienceItem[] = [
           "Node.js",
           "Express.js",
           "REST APIs",
-          "Trading Marketplace",
-          "Signals & EAs",
+          "RXM_5 Marketplace",
+          "RTX_5 Ecosystem",
         ],
       },
       {
@@ -207,7 +207,7 @@ export const experiences: ExperienceItem[] = [
       "Node.js",
       "Express.js",
       "REST APIs",
-      "RTX5 Trading Platform",
+      "RXM_5 (RTX_5 Marketplace)",
       "Blog_Forge Super-Admin",
     ],
   },
@@ -324,7 +324,7 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const productionSystems = [
-  "RTX5 Trading Platform & Marketplace",
+  "RXM_5 — Marketplace of RTX_5",
   "Blog_Forge Blog Generation Super-Admin",
   "Multi-Site Admin Dashboards",
   "Real-Time Backend State Sync",
