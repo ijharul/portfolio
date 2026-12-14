@@ -26,40 +26,42 @@
 
 :root {
   color-scheme: light;
-  --background: #fafaf8;
-  --surface: #f2f1ec;
+  --background: #ffffff;
+  --surface: #f8fafc;
   --surface-elevated: #ffffff;
-  --surface-hover: #eae8e1;
-  --foreground: #111214;
-  --muted: #4b4e55;
-  --subtle: #6b707a;
-  --border: #e4e2dc;
-  --border-strong: #cbc8bf;
-  --accent: #0f5c4d;
-  --accent-hover: #0b463b;
-  --accent-soft: #e2f2ee;
+  --surface-hover: #f1f5f9;
+  --foreground: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
   --accent-foreground: #ffffff;
-  --highlight: #c2410c;
-  --highlight-soft: #fff0e6;
+  --accent-glow: rgba(37, 99, 235, 0.08);
+  --highlight: #b45309;
+  --highlight-soft: #fef3c7;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --background: #0e0f11;
-  --surface: #15171a;
-  --surface-elevated: #1c1f24;
-  --surface-hover: #23272e;
-  --foreground: #f4f5f7;
-  --muted: #a6acb6;
-  --subtle: #828996;
-  --border: #272b32;
-  --border-strong: #3b414c;
-  --accent: #38b296;
-  --accent-hover: #4ac8ab;
-  --accent-soft: #122b25;
-  --accent-foreground: #071310;
-  --highlight: #f0a54a;
-  --highlight-soft: #2c2113;
+  --background: #090c10;
+  --surface: #0f141b;
+  --surface-elevated: #141b24;
+  --surface-hover: #1b2430;
+  --foreground: #f8fafc;
+  --muted: #94a3b8;
+  --subtle: #748499;
+  --border: #1e293b;
+  --border-strong: #334155;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-foreground: #ffffff;
+  --accent-glow: rgba(59, 130, 246, 0.14);
+  --highlight: #f59e0b;
+  --highlight-soft: rgba(245, 158, 11, 0.14);
 }
 
 @layer base {
@@ -88,11 +90,12 @@
   }
 }
 
-.studio-grid-bg {
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 56px 56px;
+.hero-sheen {
+  background: radial-gradient(
+    ellipse 75% 45% at 50% -5%,
+    var(--accent-glow),
+    transparent 70%
+  );
 }
 
 @keyframes role-enter {

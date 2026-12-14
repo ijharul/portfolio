@@ -50,14 +50,12 @@ function buildMailtoHref(
 ): string {
   const cleanSubject = values.subject.trim() || "Portfolio Inquiry";
   const bodySegments = [values.message.trim()];
-  const signatureLines = [
+  const sig = [
     values.name.trim() ? `— ${values.name.trim()}` : "",
     values.email.trim() ? `Reply-to: ${values.email.trim()}` : "",
   ].filter(Boolean);
 
-  if (signatureLines.length > 0) {
-    bodySegments.push("", ...signatureLines);
-  }
+  if (sig.length > 0) bodySegments.push("", ...sig);
 
   const params = new URLSearchParams({
     subject: cleanSubject,
@@ -70,21 +68,19 @@ function buildMailtoHref(
 export default function ContactForm({ fallbackEmail }: ContactFormProps) {
   const [values, setValues] = useState<FormValues>(initialValues);
   const [status, setStatus] = useState<FormStatus>("idle");
-  const [feedback, setFeedback] = useState<string>("");
-  const abortControllerRef = useRef<AbortController | null>(null);
+  const [feedback, setFeedback] = useState("");
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     return () => {
-      abortControllerRef.current?.abort();
+      abortRef.current?.abort();
     };
   }, []);
 
   async function submitMessage() {
-    if (status === "submitting") {
-      return;
-    }
+    if (status === "submitting") return;
 
-    const trimmed = {
+    const payload = {
       name: values.name.trim(),
       email: values.email.trim(),
       subject: values.subject.trim(),
@@ -92,37 +88,30 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
       website: values.website,
     };
 
-    if (
-      !trimmed.name ||
-      !trimmed.email ||
-      !trimmed.subject ||
-      !trimmed.message
-    ) {
+    if (!payload.name || !payload.email || !payload.subject || !payload.message) {
       setStatus("error");
       setFeedback("Please fill in your name, email, subject, and message.");
       return;
     }
 
-    abortControllerRef.current?.abort();
+    abortRef.current?.abort();
     const controller = new AbortController();
-    abortControllerRef.current = controller;
+    abortRef.current = controller;
 
     setStatus("submitting");
     setFeedback("");
 
     try {
-      const response = await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(trimmed),
+        body: JSON.stringify(payload),
         signal: controller.signal,
       });
 
-      const data = (await response
-        .json()
-        .catch(() => null)) as ContactApiResponse | null;
+      const data = (await res.json().catch(() => null)) as ContactApiResponse | null;
 
-      if (response.ok) {
+      if (res.ok) {
         setStatus("success");
         setFeedback(
           data?.message ??
@@ -132,12 +121,11 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
         return;
       }
 
-      if (response.status === 503 && data?.code === "NOT_CONFIGURED") {
+      if (res.status === 503 && data?.code === "NOT_CONFIGURED") {
         setStatus("not_configured");
         setFeedback(
           data?.error ??
-            data?.message ??
-            "Automated email delivery is not configured on this deployment yet. You can send your drafted message directly using your email app.",
+            "Automated email delivery is not configured on this deployment yet. You can open your drafted message in your email app below.",
         );
         return;
       }
@@ -145,55 +133,42 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
       setStatus("error");
       setFeedback(
         data?.error ??
-          data?.message ??
           "Could not send your message right now. Please try again or email directly.",
       );
-    } catch (error) {
+    } catch (err) {
       if (
-        (error instanceof DOMException && error.name === "AbortError") ||
+        (err instanceof DOMException && err.name === "AbortError") ||
         controller.signal.aborted
       ) {
         return;
       }
-
       setStatus("error");
       setFeedback(
         "A network error interrupted submission. Check your connection and try again.",
       );
     } finally {
-      if (abortControllerRef.current === controller) {
-        abortControllerRef.current = null;
+      if (abortRef.current === controller) {
+        abortRef.current = null;
       }
     }
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
     void submitMessage();
   }
 
   const isSubmitting = status === "submitting";
   const mailtoHref = buildMailtoHref(fallbackEmail, values);
 
-  const inputClassName =
-    "mt-2 block w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-subtle transition-colors hover:border-border-strong focus:border-accent disabled:cursor-not-allowed disabled:opacity-60";
+  const inputClass =
+    "mt-1.5 block w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-subtle transition-colors hover:border-border-strong focus:border-accent disabled:cursor-not-allowed disabled:opacity-60";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-border bg-surface-elevated p-6 shadow-sm sm:p-8 lg:p-10"
-      noValidate={false}
+      className="rounded-2xl border border-border bg-surface-elevated p-6 shadow-sm sm:p-8"
     >
-      <div className="mb-6 border-b border-border pb-5">
-        <h3 className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-          Send a Direct Message
-        </h3>
-        <p className="mt-1.5 text-sm text-muted">
-          Share role details, interview availability, or a concise engineering
-          brief.
-        </p>
-      </div>
-
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-website">Website</label>
         <input
@@ -204,8 +179,8 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
           autoComplete="off"
           aria-hidden="true"
           value={values.website}
-          onChange={(event) =>
-            setValues((prev) => ({ ...prev, website: event.target.value }))
+          onChange={(e) =>
+            setValues((prev) => ({ ...prev, website: e.target.value }))
           }
         />
       </div>
@@ -214,7 +189,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
         <div>
           <label
             htmlFor="contact-name"
-            className="block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-subtle"
+            className="block text-xs font-semibold text-foreground"
           >
             Name
           </label>
@@ -229,17 +204,17 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
             placeholder="Your full name"
             disabled={isSubmitting}
             value={values.name}
-            onChange={(event) =>
-              setValues((prev) => ({ ...prev, name: event.target.value }))
+            onChange={(e) =>
+              setValues((prev) => ({ ...prev, name: e.target.value }))
             }
-            className={inputClassName}
+            className={inputClass}
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-email"
-            className="block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-subtle"
+            className="block text-xs font-semibold text-foreground"
           >
             Email
           </label>
@@ -253,10 +228,10 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
             placeholder="you@example.com"
             disabled={isSubmitting}
             value={values.email}
-            onChange={(event) =>
-              setValues((prev) => ({ ...prev, email: event.target.value }))
+            onChange={(e) =>
+              setValues((prev) => ({ ...prev, email: e.target.value }))
             }
-            className={inputClassName}
+            className={inputClass}
           />
         </div>
       </div>
@@ -264,7 +239,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
       <div className="mt-5">
         <label
           htmlFor="contact-subject"
-          className="block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-subtle"
+          className="block text-xs font-semibold text-foreground"
         >
           Subject
         </label>
@@ -276,21 +251,21 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
           minLength={2}
           maxLength={150}
           autoComplete="off"
-          placeholder="Internship, full-time SDE role, or collaboration inquiry"
+          placeholder="Internship, full-time SDE role, or collaboration"
           disabled={isSubmitting}
           value={values.subject}
-          onChange={(event) =>
-            setValues((prev) => ({ ...prev, subject: event.target.value }))
+          onChange={(e) =>
+            setValues((prev) => ({ ...prev, subject: e.target.value }))
           }
-          className={inputClassName}
+          className={inputClass}
         />
       </div>
 
       <div className="mt-5">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-baseline justify-between gap-2">
           <label
             htmlFor="contact-message"
-            className="block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-subtle"
+            className="block text-xs font-semibold text-foreground"
           >
             Message
           </label>
@@ -306,28 +281,25 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
           minLength={10}
           maxLength={3000}
           autoComplete="off"
-          placeholder="Share details about the role, project scope, or timeline..."
+          placeholder="Tell me about the role, team, or project..."
           disabled={isSubmitting}
           value={values.message}
-          onChange={(event) =>
-            setValues((prev) => ({ ...prev, message: event.target.value }))
+          onChange={(e) =>
+            setValues((prev) => ({ ...prev, message: e.target.value }))
           }
-          className={`${inputClassName} resize-y`}
+          className={`${inputClass} resize-y`}
         />
       </div>
 
-      <div className="mt-6 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-subtle">
-          Direct to{" "}
-          <span className="break-all font-mono text-muted">
-            {fallbackEmail}
-          </span>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <p className="font-mono text-xs text-subtle">
+          Direct to {fallbackEmail}
         </p>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-xs transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground shadow-xs transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           {isSubmitting ? (
             <>
@@ -350,61 +322,58 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
           status === "idle" || status === "submitting" ? "sr-only" : "mt-5"
         }
       >
-        {status === "success" ? (
-          <div className="flex items-start gap-3 rounded-xl border border-accent/25 bg-accent-soft/70 p-4 text-sm text-foreground">
+        {status === "success" && (
+          <div className="flex items-start gap-3 rounded-lg border border-accent/30 bg-accent-soft p-4 text-sm text-foreground">
             <CheckCircle2
               className="mt-0.5 h-4 w-4 shrink-0 text-accent"
               aria-hidden="true"
             />
-            <p className="leading-relaxed">{feedback}</p>
+            <p>{feedback}</p>
           </div>
-        ) : null}
+        )}
 
-        {status === "not_configured" ? (
-          <div className="rounded-xl border border-border-strong bg-surface p-4 text-sm text-foreground">
+        {status === "not_configured" && (
+          <div className="rounded-lg border border-border-strong bg-surface p-4 text-sm text-foreground">
             <div className="flex items-start gap-3">
               <Mail
                 className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                 aria-hidden="true"
               />
               <div className="space-y-3">
-                <p className="leading-relaxed text-muted">{feedback}</p>
+                <p className="text-muted">{feedback}</p>
                 <a
                   href={mailtoHref}
-                  className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-surface-elevated px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:border-accent/50 hover:bg-surface-hover"
+                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
                 >
-                  <Mail
-                    className="h-3.5 w-3.5 text-accent"
-                    aria-hidden="true"
-                  />
+                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Open in Email App</span>
                 </a>
               </div>
             </div>
           </div>
-        ) : null}
+        )}
 
-        {status === "error" ? (
-          <div className="rounded-xl border border-border-strong bg-surface p-4 text-sm text-foreground">
+        {status === "error" && (
+          <div className="rounded-lg border border-border-strong bg-surface p-4 text-sm text-foreground">
             <div className="flex items-start gap-3">
               <AlertCircle
                 className="mt-0.5 h-4 w-4 shrink-0 text-highlight"
                 aria-hidden="true"
               />
               <div className="space-y-3">
-                <p className="leading-relaxed text-muted">{feedback}</p>
+                <p className="text-muted">{feedback}</p>
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={() => void submitMessage()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-surface-elevated px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-accent/50 hover:bg-surface-hover"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border-strong bg-background px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Retry</span>
                   </button>
                   <a
                     href={mailtoHref}
-                    className="text-xs font-semibold text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent-hover hover:decoration-accent"
+                    className="text-xs font-medium text-accent underline underline-offset-4 hover:text-accent-hover"
                   >
                     Or open in email app
                   </a>
@@ -412,7 +381,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
               </div>
             </div>
           </div>
-        ) : null}
+        )}
       </div>
     </form>
   );

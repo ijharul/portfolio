@@ -8,30 +8,21 @@ interface CopyEmailButtonProps {
   className?: string;
 }
 
-const FEEDBACK_DURATION_MS = 2000;
-
-function fallbackCopyText(text: string): boolean {
-  if (typeof document === "undefined") {
-    return false;
-  }
-
-  const textarea = document.createElement("textarea");
-  textarea.value = text;
-  textarea.setAttribute("readonly", "");
-  textarea.style.position = "fixed";
-  textarea.style.top = "-9999px";
-  textarea.style.left = "-9999px";
-  textarea.style.opacity = "0";
-  document.body.appendChild(textarea);
-
+function fallbackCopy(text: string): boolean {
+  if (typeof document === "undefined") return false;
+  const el = document.createElement("textarea");
+  el.value = text;
+  el.setAttribute("readonly", "");
+  el.style.position = "fixed";
+  el.style.opacity = "0";
+  document.body.appendChild(el);
   try {
-    textarea.focus();
-    textarea.select();
+    el.select();
     return document.execCommand("copy");
   } catch {
     return false;
   } finally {
-    document.body.removeChild(textarea);
+    document.body.removeChild(el);
   }
 }
 
@@ -40,57 +31,45 @@ export default function CopyEmailButton({
   className,
 }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     return () => {
-      if (timeoutRef.current !== null) {
-        clearTimeout(timeoutRef.current);
-      }
+      if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, []);
 
   async function handleCopy() {
-    let didCopy = false;
-
+    let ok = false;
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
       try {
         await navigator.clipboard.writeText(email);
-        didCopy = true;
+        ok = true;
       } catch {
-        didCopy = fallbackCopyText(email);
+        ok = fallbackCopy(email);
       }
     } else {
-      didCopy = fallbackCopyText(email);
+      ok = fallbackCopy(email);
     }
-
-    if (!didCopy) {
-      return;
-    }
+    if (!ok) return;
 
     setCopied(true);
-
-    if (timeoutRef.current !== null) {
-      clearTimeout(timeoutRef.current);
-    }
-
-    timeoutRef.current = setTimeout(() => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
       setCopied(false);
-      timeoutRef.current = null;
-    }, FEEDBACK_DURATION_MS);
+      timerRef.current = null;
+    }, 2000);
   }
 
   return (
     <button
       type="button"
       onClick={handleCopy}
-      aria-label={
-        copied ? "Email copied to clipboard" : `Copy email address ${email}`
-      }
-      className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors ${
+      aria-label={copied ? "Email copied" : `Copy email address ${email}`}
+      className={`inline-flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
         copied
-          ? "border-accent bg-accent-soft text-accent"
-          : "border-border-strong bg-surface-elevated text-muted hover:border-accent hover:text-accent"
+          ? "bg-accent-soft text-accent"
+          : "text-muted hover:bg-surface hover:text-foreground"
       } ${className ?? ""}`}
     >
       {copied ? (
@@ -98,7 +77,7 @@ export default function CopyEmailButton({
       ) : (
         <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
       )}
-      <span aria-live="polite">{copied ? "Email Copied" : "Copy Email"}</span>
+      <span aria-live="polite">{copied ? "Copied Email" : "Copy Email"}</span>
     </button>
   );
 }

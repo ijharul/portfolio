@@ -2,9 +2,7 @@ import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
-  Briefcase,
   Code2,
-  FileText,
   Github,
   Linkedin,
   Mail,
@@ -14,13 +12,8 @@ import { profile, stats } from "@/data/portfolio";
 import CopyEmailButton from "./CopyEmailButton";
 import RoleRotator from "./RoleRotator";
 
-const directLinks = [
-  {
-    label: "GitHub",
-    href: profile.social.github,
-    icon: Github,
-    external: true,
-  },
+const socialLinks = [
+  { label: "GitHub", href: profile.social.github, icon: Github, external: true },
   {
     label: "LinkedIn",
     href: profile.social.linkedin,
@@ -33,102 +26,72 @@ const directLinks = [
     icon: Code2,
     external: true,
   },
-  {
-    label: "Contact",
-    href: "#contact",
-    icon: Mail,
-    external: false,
-  },
+  { label: "Email", href: `mailto:${profile.email}`, icon: Mail, external: false },
 ] as const;
 
 export default function Hero() {
   return (
-    <section
-      id="top"
-      aria-label="Introduction"
-      className="relative overflow-hidden"
-    >
-      <div
-        aria-hidden="true"
-        className="studio-grid-bg pointer-events-none absolute inset-0 opacity-35 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
-      />
-
-      <div className="relative mx-auto w-full px-5 pt-8 pb-16 sm:px-8 sm:pt-12 md:pb-24 lg:px-12 xl:px-16">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
-          <div className="flex flex-col justify-between lg:col-span-7">
-            <div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-3.5 py-1.5 text-xs font-medium text-foreground shadow-xs sm:text-[13px]">
-                  <Briefcase
-                    className="h-3.5 w-3.5 shrink-0 text-accent"
-                    aria-hidden="true"
-                  />
-                  <span>{profile.currentRoleBadge}</span>
-                </p>
-
-                <span className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent sm:text-[13px]">
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                  />
-                  <span>{profile.availability}</span>
-                </span>
-              </div>
-
-              <h1 className="mt-6 font-display text-4xl font-bold tracking-[-0.03em] text-foreground sm:text-6xl xl:text-[4.25rem] xl:leading-[1.04]">
-                <span className="block">{profile.name}</span>
-                <span className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-xl font-normal tracking-tight sm:text-3xl xl:text-[2.1rem]">
-                  <span className="font-sans text-base font-medium text-subtle sm:text-xl">
-                    Engineering as a
-                  </span>
-                  <RoleRotator roles={profile.dynamicRoles} />
-                </span>
-              </h1>
-
-              <div className="mt-6 max-w-2xl space-y-3 text-base leading-relaxed text-muted sm:text-[17px]">
-                {profile.bio.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#projects"
-                  className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover"
-                >
-                  <span>Explore Projects</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </a>
-
-                <a
-                  href={profile.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface-elevated px-5 py-3 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
-                >
-                  <FileText
-                    className="h-4 w-4 shrink-0 text-muted"
-                    aria-hidden="true"
-                  />
-                  <span>View Resume</span>
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 shrink-0 text-subtle"
-                    aria-hidden="true"
-                  />
-                </a>
-
-                <CopyEmailButton
-                  email={profile.email}
-                  className="rounded-xl px-5 py-3 font-semibold"
+    <section id="top" aria-label="Introduction" className="hero-sheen relative">
+      <div className="mx-auto w-full max-w-[1360px] px-5 pt-12 pb-16 sm:px-8 sm:pt-16 md:pt-20 md:pb-20 lg:px-12">
+        <div className="flex flex-col-reverse items-start justify-between gap-10 lg:flex-row lg:items-center lg:gap-16">
+          <div className="max-w-3xl flex-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium sm:text-sm">
+              <span className="inline-flex items-center gap-2 font-semibold text-accent">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full bg-accent"
                 />
-              </div>
+                {profile.availability}
+              </span>
+              <span aria-hidden="true" className="text-border-strong">
+                ·
+              </span>
+              <span className="text-muted">{profile.currentRoleBadge}</span>
+            </div>
+
+            <h1 className="mt-5 font-display text-4xl font-bold tracking-[-0.03em] text-foreground sm:text-5xl lg:text-6xl xl:text-[4rem] xl:leading-[1.06]">
+              Hi, I&apos;m {profile.name}.
+            </h1>
+
+            <p className="mt-3 flex flex-wrap items-baseline gap-x-2 text-xl font-medium text-muted sm:text-2xl lg:text-[1.75rem]">
+              <span>Building software as a</span>
+              <RoleRotator roles={profile.dynamicRoles} />
+            </p>
+
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+              {profile.bio[0]}
+            </p>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
+              {profile.bio[1]}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground shadow-xs transition-colors hover:bg-accent-hover"
+              >
+                <span>View Projects</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-background px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface"
+              >
+                <span>View Resume</span>
+                <ArrowUpRight className="h-4 w-4 text-subtle" aria-hidden="true" />
+              </a>
+
+              <CopyEmailButton email={profile.email} />
             </div>
 
             <nav
-              aria-label="Social and contact links"
-              className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-border/80 pt-6 lg:mt-10"
+              aria-label="Social links"
+              className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2"
             >
-              {directLinks.map((item) => {
+              {socialLinks.map((item) => {
                 const Icon = item.icon;
                 return (
                   <a
@@ -137,80 +100,60 @@ export default function Hero() {
                     {...(item.external
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
-                    className="group inline-flex items-center gap-2 rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-sm font-medium text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:text-foreground"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
                   >
-                    <Icon
-                      className="h-4 w-4 shrink-0 text-accent transition-colors"
-                      aria-hidden="true"
-                    />
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{item.label}</span>
-                    {item.external && (
-                      <ArrowUpRight
-                        className="h-3.5 w-3.5 shrink-0 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
-                        aria-hidden="true"
-                      />
-                    )}
                   </a>
                 );
               })}
             </nav>
           </div>
 
-          <div className="flex flex-col gap-4 lg:col-span-5">
-            <div className="rounded-2xl border border-border bg-surface-elevated p-3 shadow-sm">
-              <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-xl bg-surface sm:aspect-[16/10] lg:aspect-[4/3.6]">
+          <div className="flex shrink-0 flex-col items-center">
+            <div className="relative h-44 w-44 overflow-hidden rounded-full bg-white p-1 ring-1 ring-border shadow-lg sm:h-56 sm:w-56 lg:h-64 lg:w-64">
+              <div className="relative h-full w-full overflow-hidden rounded-full bg-white">
                 <Image
                   src={profile.portrait}
                   alt="Portrait of Ijharul Haque"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-top"
+                  sizes="(max-width: 640px) 176px, (max-width: 1024px) 224px, 256px"
+                  className="object-contain object-bottom"
                 />
               </div>
-
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
-                <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-                  <MapPin
-                    className="h-3.5 w-3.5 shrink-0 text-accent"
-                    aria-hidden="true"
-                  />
-                  <span>{profile.shortLocation}</span>
-                </span>
-                <span className="rounded-md bg-surface px-2 py-0.5 font-mono text-[11px] font-medium text-muted">
-                  B.Tech CSE &apos;27 · TMSL
-                </span>
-              </div>
             </div>
 
-            <div
-              aria-label="Key engineering metrics"
-              className="grid grid-cols-2 gap-3"
-            >
-              {stats.map((stat, idx) => (
-                <div
-                  key={stat.label}
-                  className="group rounded-2xl border border-border bg-surface-elevated p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-xs sm:p-5"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="font-display text-2xl font-bold tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-3xl">
-                      {stat.value}
-                    </p>
-                    <span className="font-mono text-[11px] text-subtle">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-sm font-semibold text-foreground">
-                    {stat.label}
-                  </p>
-                  <p className="mt-0.5 font-mono text-[11px] leading-relaxed text-subtle">
-                    {stat.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-subtle">
+              <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              <span>{profile.shortLocation}</span>
+              <span aria-hidden="true" className="text-border-strong">
+                ·
+              </span>
+              <span className="font-mono">B.Tech &apos;27</span>
+            </p>
           </div>
         </div>
+
+        <dl
+          aria-label="Key engineering metrics"
+          className="mt-14 grid grid-cols-2 gap-y-6 border-y border-border py-7 sm:grid-cols-4 sm:divide-x sm:divide-border"
+        >
+          {stats.map((stat, idx) => (
+            <div
+              key={stat.label}
+              className={idx === 0 ? "sm:pr-6" : "sm:px-6 first:pl-0"}
+            >
+              <dt className="text-xs font-medium uppercase tracking-wider text-subtle">
+                {stat.label}
+              </dt>
+              <dd className="mt-1 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                {stat.value}
+              </dd>
+              <dd className="mt-1 text-xs text-muted">{stat.detail}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

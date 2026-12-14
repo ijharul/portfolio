@@ -13,9 +13,7 @@ export default function RoleRotator({ roles }: RoleRotatorProps) {
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (roles.length <= 1 || isPaused) {
-      return;
-    }
+    if (roles.length <= 1 || isPaused) return;
 
     if (
       typeof window !== "undefined" &&
@@ -24,21 +22,16 @@ export default function RoleRotator({ roles }: RoleRotatorProps) {
       return;
     }
 
-    const intervalId = window.setInterval(() => {
+    const id = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % roles.length);
     }, ROTATION_INTERVAL_MS);
 
-    return () => {
-      window.clearInterval(intervalId);
-    };
+    return () => window.clearInterval(id);
   }, [roles.length, isPaused]);
 
-  if (roles.length === 0) {
-    return null;
-  }
+  if (roles.length === 0) return null;
 
-  const safeIndex = index % roles.length;
-  const currentRole = roles[safeIndex];
+  const currentRole = roles[index % roles.length];
   const longestRole = roles.reduce(
     (longest, role) => (role.length > longest.length ? role : longest),
     roles[0],
@@ -53,14 +46,14 @@ export default function RoleRotator({ roles }: RoleRotatorProps) {
       <span className="sr-only">{roles[0]}</span>
       <span
         aria-hidden="true"
-        className="pointer-events-none invisible pr-[0.06em] font-display font-semibold whitespace-nowrap select-none"
+        className="pointer-events-none invisible font-display font-semibold whitespace-nowrap select-none"
       >
         {longestRole}
       </span>
       <span
         key={currentRole}
         aria-hidden="true"
-        className="animate-role-enter absolute inset-y-0 left-0 inline-flex items-center pr-[0.06em] font-display font-semibold whitespace-nowrap text-accent underline decoration-accent/40 decoration-2 underline-offset-4"
+        className="animate-role-enter absolute inset-y-0 left-0 inline-flex items-center font-display font-semibold whitespace-nowrap text-accent"
       >
         {currentRole}
       </span>
