@@ -1,10 +1,11 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { siteUrl } from "@/data/portfolio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://ijharul.dev",
-      lastModified: new Date(),
+      url: siteUrl,
+      lastModified: new Date("2026-12-14"),
       changeFrequency: "monthly",
       priority: 1,
     },

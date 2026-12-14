@@ -1,31 +1,43 @@
-# Ijharul Haque | Full Stack Developer & AI Enthusiast
+# Ijharul Haque — Portfolio
 
-A premium, high-performance developer portfolio built with Next.js 16, Tailwind CSS v4, and Framer Motion.
+Personal software engineering portfolio built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS v4 using a minimal monochrome editorial design and a Server-Component-first architecture.
 
-## 🚀 Technologies Used
-- **Framework**: Next.js 16 (App Router)
-- **Styling**: Tailwind CSS v4 (with Glassmorphism)
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **Theme**: Next-Themes (Dark/Light mode support)
-- **AI**: OpenAI API (Custom Assistant)
+## Stack
 
-## ✨ Features
-- **Dark-First Design**: Premium "Apple/Stripe" inspired aesthetic with realistic mesh backgrounds.
-- **AI Assistant**: A custom AI chatbot trained on my professional background to answer recruiter questions.
-- **Interactive Projects**: 3D tilt effects and clean symmetric grid showcasing real-world applications.
-- **Fully Responsive**: Optimized for all devices from mobile to ultra-wide displays.
-- **Section Reveals**: Smooth scroll-triggered animations for a cinematic experience.
+- **Framework:** Next.js 16 (App Router, React Compiler enabled)
+- **Language:** TypeScript (strict mode)
+- **Styling:** Tailwind CSS v4 (`@custom-variant dark` + semantic CSS tokens)
+- **Theme:** `next-themes` (Light default with Dark toggle)
+- **Icons:** `lucide-react`
 
-## 🛠️ Local Development
-1. Clone the repository
-2. Install dependencies: `npm install`
-3. Run the development server: `npm run dev`
-4. Open [http://localhost:3000](http://localhost:3000)
+## Structure
 
-## 🌐 Deployment
-This project is optimized for deployment on **Vercel**. 
-Simply push to GitHub and connect the repository to Vercel for automatic CI/CD.
+- `src/data/portfolio.ts` — Single source of truth for profile, experience, projects, skills, education, achievements, and certifications
+- `src/app/` — App Router layout, SEO (`robots.ts`, `sitemap.ts`, `icon.svg`), global tokens, and `POST /api/contact`
+- `src/components/` — Server Component sections (`Hero`, `Experience`, `Projects`, `Skills`, `Credentials`, `Contact`, `Footer`) with minimal client islands (`Navbar`, `ThemeToggle`, `ProjectGrid`, `ContactForm`)
 
----
-Built with ❤️ by [Ijharul Haque](https://github.com/ijharul)
+## Getting Started
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Environment Variables
+
+See `.env.example` for all supported variables:
+
+- `NEXT_PUBLIC_SITE_URL` — Canonical production domain (default: `https://ijharul.dev`)
+- `RESEND_API_KEY` (or `WEB3FORMS_ACCESS_KEY`) — Enables server-side email delivery in `POST /api/contact`
+- `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` — Recipient and sender addresses for Resend
+
+## Verification
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```

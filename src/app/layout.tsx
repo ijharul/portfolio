@@ -1,53 +1,158 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import {
+  JetBrains_Mono,
+  Newsreader,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
+import { education, experiences, profile, siteUrl, stats } from "@/data/portfolio";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
-import LoadingScreen from "@/components/LoadingScreen";
-import CustomCursor from "@/components/CustomCursor";
-import AIAssistant from "@/components/AIAssistant";
+import Footer from "@/components/Footer";
 
-
-
-
-const inter = Inter({
-  variable: "--font-inter",
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
 });
 
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const pageTitle = `${profile.name} — ${profile.role}`;
+const currentRole = experiences[0];
+const primaryEducation = education[0];
+const dsaStat = stats[0];
+const sqlStat = stats[1];
+
 export const metadata: Metadata = {
-  title: {
-    default: "Ijharul Haque | Full Stack Developer & AI Enthusiast",
-    template: "%s | Ijharul Haque"
+  metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: "/",
   },
-  description: "Portfolio of Ijharul Haque, a B.Tech CSE student at TMSL specializing in MERN stack and AI. SIH 2025 Finalist.",
-  keywords: ["Ijharul Haque", "Techno Main Salt Lake", "TMSL", "Full Stack Developer", "AI Enthusiast", "MERN Stack", "SIH 2025"],
-  authors: [{ name: "Ijharul Haque" }],
-  creator: "Ijharul Haque",
+  title: {
+    default: pageTitle,
+    template: `%s — ${profile.name}`,
+  },
+  description: profile.tagline,
+  keywords: [
+    profile.name,
+    "Software Engineer",
+    "Software Engineer Intern",
+    "Full-Stack Developer",
+    "YoForex Kolkata",
+    "Techno Main Salt Lake",
+    "TMSL",
+    "Kolkata",
+    "React",
+    "Next.js",
+    "Node.js",
+    "REST APIs",
+    "Java",
+    "C++",
+    "SQL",
+    "MongoDB",
+    "MERN Stack",
+    "Data Structures and Algorithms",
+  ],
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://campus-nexus-ten.vercel.app", // Using one of their live links as base
-    title: "Ijharul Haque | Full Stack Developer",
-    description: "Building the future of web with MERN and AI.",
-    siteName: "Ijharul Haque Portfolio",
+    url: siteUrl,
+    siteName: profile.name,
+    title: pageTitle,
+    description: profile.tagline,
+    images: [
+      {
+        url: profile.portrait,
+        width: 650,
+        height: 800,
+        alt: profile.name,
+      },
+    ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Ijharul Haque | Full Stack Developer",
-    description: "B.Tech CSE Student @ TMSL | MERN Stack | AI Enthusiast",
-    creator: "@ijharul",
+    card: "summary",
+    title: pageTitle,
+    description: profile.tagline,
+    images: [profile.portrait],
   },
   robots: {
     index: true,
     follow: true,
-  }
+  },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: currentRole
+    ? `${currentRole.role} · ${profile.role}`
+    : profile.role,
+  description: `Final-year B.Tech CSE undergraduate at ${
+    primaryEducation?.institution ?? "Techno Main Salt Lake, Kolkata"
+  } (TMSL) and ${currentRole?.role ?? "Software Engineer Intern"} at ${
+    currentRole?.organization ?? "YoForex"
+  }, Kolkata with ${dsaStat?.value ?? "350+"} DSA and ${
+    sqlStat?.value ?? "60+"
+  } SQL problems solved on LeetCode.`,
+  url: siteUrl,
+  email: `mailto:${profile.email}`,
+  image: `${siteUrl}${profile.portrait}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Kolkata",
+    addressRegion: "West Bengal",
+    addressCountry: "IN",
+  },
+  sameAs: [
+    profile.social.github,
+    profile.social.linkedin,
+    profile.social.leetcode,
+  ],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: primaryEducation?.institution ?? "Techno Main Salt Lake, Kolkata",
+  },
+  worksFor: {
+    "@type": "Organization",
+    name: currentRole?.organization ?? "YoForex",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Kolkata",
+      addressCountry: "IN",
+    },
+  },
+  knowsAbout: [
+    "Full-Stack Web Development",
+    "REST API Design",
+    "Data Structures and Algorithms",
+    "Java",
+    "C++",
+    "JavaScript",
+    "TypeScript",
+    "React.js",
+    "Next.js",
+    "Node.js",
+    "SQL",
+    "MongoDB",
+  ],
+};
 
-
-import { ThemeProvider } from "@/components/ThemeProvider";
-import ScrollProgress from "@/components/ScrollProgress";
-import Spotlight from "@/components/Spotlight";
+const serializedJsonLd = JSON.stringify(personJsonLd).replace(/</g, "\\u003c");
 
 export default function RootLayout({
   children,
@@ -55,26 +160,39 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} min-h-full flex flex-col bg-background text-foreground antialiased selection:bg-primary/30`}>
+    <html
+      lang="en"
+      className={`${jakarta.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:border focus:border-accent focus:bg-surface-elevated focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"
+        >
+          Skip to content
+        </a>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializedJsonLd }}
+        />
+
         <ThemeProvider
           attribute="data-theme"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
+          disableTransitionOnChange
         >
-
-
-
-          <ScrollProgress />
-          <Spotlight />
-          <AIAssistant />
-          <CustomCursor />
-          <LoadingScreen />
-          <Navbar />
-          {children}
+          <div className="flex min-h-screen flex-col">
+            <Navbar />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+          </div>
         </ThemeProvider>
       </body>
     </html>
   );
 }
-

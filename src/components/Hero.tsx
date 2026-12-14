@@ -1,183 +1,189 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Github, Linkedin, ArrowRight, Download, Code } from "lucide-react";
-
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import RedirectModal from "./RedirectModal";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  Code2,
+  FileText,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+} from "lucide-react";
+import { profile, stats } from "@/data/portfolio";
+import CopyEmailButton from "./CopyEmailButton";
+import RoleRotator from "./RoleRotator";
 
-
-const TypewriterText = ({ texts }: { texts: string[] }) => {
-  const [currentTextIndex, setCurrentTextIndex] = useState(0);
-  const [currentText, setCurrentText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      const fullText = texts[currentTextIndex];
-      if (!isDeleting) {
-        setCurrentText(fullText.substring(0, currentText.length + 1));
-        if (currentText === fullText) {
-          setIsDeleting(true);
-        }
-      } else {
-        setCurrentText(fullText.substring(0, currentText.length - 1));
-        if (currentText === "") {
-          setIsDeleting(false);
-          setCurrentTextIndex((prev) => (prev + 1) % texts.length);
-        }
-      }
-    }, isDeleting ? 50 : 100);
-
-    return () => clearTimeout(timeout);
-  }, [currentText, isDeleting, currentTextIndex, texts]);
-
-  return (
-    <span className="text-gradient min-h-[1.5em] inline-block">
-      {currentText}
-      <span className="animate-pulse ml-1 border-r-2 border-primary"></span>
-    </span>
-  );
-};
+const directLinks = [
+  {
+    label: "GitHub",
+    href: profile.social.github,
+    icon: Github,
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    href: profile.social.linkedin,
+    icon: Linkedin,
+    external: true,
+  },
+  {
+    label: "LeetCode",
+    href: profile.social.leetcode,
+    icon: Code2,
+    external: true,
+  },
+  {
+    label: "Contact",
+    href: "#contact",
+    icon: Mail,
+    external: false,
+  },
+] as const;
 
 export default function Hero() {
-  const [showRedirect, setShowRedirect] = useState(false);
-
-  const handleLeetCodeClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    setShowRedirect(true);
-  };
-
-  const handleConfirm = () => {
-    window.open("https://leetcode.com/u/ijharul/", "_blank");
-    setShowRedirect(false);
-  };
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      <RedirectModal 
-        isOpen={showRedirect}
-        onClose={() => setShowRedirect(false)}
-        onConfirm={handleConfirm}
-        targetName="LeetCode"
-      />
+    <section
+      aria-label="Introduction"
+      className="pt-12 pb-20 md:pt-20 md:pb-24"
+    >
+      <div className="mx-auto max-w-5xl px-6">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 border-b border-border pb-4">
+          <p className="inline-flex items-center gap-2 text-xs font-medium text-muted sm:text-[13px]">
+            <Briefcase
+              className="h-3.5 w-3.5 shrink-0 text-accent"
+              aria-hidden="true"
+            />
+            <span>{profile.currentRoleBadge}</span>
+          </p>
+          <span className="inline-flex items-center rounded-md bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent">
+            {profile.availability}
+          </span>
+        </div>
 
-      {/* Background Animation */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-purple-600/10 rounded-full blur-[150px] animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-blue-600/10 rounded-full blur-[150px] animate-pulse" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-primary/5 rounded-full blur-[180px]" />
-      </div>
-
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
-          {/* Left Content */}
-          <motion.div 
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex-1 text-center lg:text-left"
-          >
-            <motion.h2 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="text-purple-400 font-medium tracking-widest uppercase mb-4"
-            >
-              Welcome to my world
-            </motion.h2>
-            
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-              Hi, I'm <span className="text-foreground">Ijharul Haque</span>
-              <br />
-              <TypewriterText texts={["Full Stack Developer", "SDE Core Enthusiast", "AI Integration Specialist"]} />
+        <div className="grid gap-10 md:grid-cols-[1fr_250px] md:items-start lg:grid-cols-[1fr_275px]">
+          <div>
+            <h1 className="font-serif text-4xl font-normal tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.12]">
+              <span className="block">{profile.name}</span>
+              <span className="mt-2 flex flex-wrap items-baseline gap-x-2.5 text-2xl sm:text-3xl lg:text-[2.1rem]">
+                <span className="font-sans text-base font-normal tracking-normal text-subtle sm:text-lg">
+                  Building as a
+                </span>
+                <RoleRotator roles={profile.dynamicRoles} />
+              </span>
             </h1>
 
-            
-            <p className="text-slate-600 dark:text-gray-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto lg:mx-0">
-              I build high-performance, visually stunning web applications with a focus on modern user experiences and cutting-edge technology.
-            </p>
+            <div className="mt-6 max-w-2xl space-y-3.5 text-[15.5px] leading-[1.7] text-muted">
+              {profile.bio.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
 
-
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
-              <a href="#projects" className="group relative px-8 py-4 bg-primary rounded-full font-semibold overflow-hidden transition-all hover:pr-12 shadow-lg shadow-primary/20">
-                <span className="relative z-10 flex items-center gap-2 text-white">
-                  View Projects <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-                </span>
-                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-              </a>
-              
-              <a href="#contact" className="px-8 py-4 glass rounded-full font-semibold hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center gap-2 text-foreground">
-                Contact Me
-              </a>
-
-              <a 
-                href="/resume.pdf" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="px-8 py-4 border border-primary/30 rounded-full font-semibold hover:bg-primary/10 transition-colors flex items-center gap-2 text-primary"
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground shadow-xs transition-colors hover:bg-accent-hover"
               >
-                <Download size={20} />
-                Download CV
+                <span>View Projects</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
-
-              
-              <div className="flex items-center gap-4 ml-2 lg:ml-6">
-                <a href="https://github.com/ijharul" target="_blank" rel="noopener noreferrer" className="p-3 glass rounded-full text-foreground hover:text-primary transition-all hover:scale-110">
-                  <Github size={24} />
-                </a>
-                <a href="https://www.linkedin.com/in/ijharul-haque-896394300/" target="_blank" rel="noopener noreferrer" className="p-3 glass rounded-full text-foreground hover:text-secondary transition-all hover:scale-110">
-                  <Linkedin size={24} />
-                </a>
-                <a 
-                  href="https://leetcode.com/u/ijharul/" 
-                  onClick={handleLeetCodeClick}
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="p-3 glass rounded-full text-foreground hover:text-yellow-500 transition-all hover:scale-110" 
-                  title="LeetCode Profile"
-                >
-                  <Code size={24} />
-                </a>
-
-              </div>
-
-            </div>
-
-          </motion.div>
-
-          {/* Right Profile Image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="relative"
-          >
-            <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-2 border-white/10 glass p-2 animate-glow">
-              <div className="w-full h-full rounded-full overflow-hidden relative bg-white">
-
-                <Image 
-                  src="/Ijharul-profile.jpg" 
-                  alt="Ijharul Haque" 
-                  fill 
-                  className="object-contain object-top"
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-surface-elevated px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+              >
+                <FileText
+                  className="h-4 w-4 shrink-0 text-muted"
+                  aria-hidden="true"
                 />
+                <span>View Resume</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 shrink-0 text-subtle"
+                  aria-hidden="true"
+                />
+              </a>
 
+              <CopyEmailButton email={profile.email} />
+            </div>
 
-              </div>
+            <nav
+              aria-label="Social and contact links"
+              className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2.5"
+            >
+              {directLinks.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    {...(item.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
+                  >
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{item.label}</span>
+                    {item.external && (
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 text-subtle"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </a>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div className="w-fit rounded-2xl border border-border bg-surface-elevated p-2.5 shadow-sm md:w-full">
+            <div className="relative aspect-[4/5] w-48 overflow-hidden rounded-xl bg-surface sm:w-56 md:w-full">
+              <Image
+                src={profile.portrait}
+                alt="Portrait of Ijharul Haque"
+                fill
+                priority
+                sizes="(max-width: 768px) 224px, 275px"
+                className="object-cover object-top"
+              />
             </div>
-            
-            {/* Decorative Rings */}
-            <div className="absolute inset-0 -z-10 animate-spin-slow">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full border border-dashed border-primary/30 rounded-full" />
+
+            <div className="mt-2.5 flex items-center justify-between gap-2 px-1 text-xs text-subtle">
+              <span className="inline-flex items-center gap-1">
+                <MapPin
+                  className="h-3.5 w-3.5 shrink-0 text-accent"
+                  aria-hidden="true"
+                />
+                <span>Kolkata, India</span>
+              </span>
+              <span className="font-mono text-[11px] text-subtle">
+                B.Tech &apos;27
+              </span>
             </div>
-            <div className="absolute -inset-4 -z-10">
-              <div className="w-full h-full bg-gradient-to-r from-primary/20 to-secondary/20 rounded-full blur-2xl" />
+          </div>
+        </div>
+
+        <div
+          aria-label="Key engineering metrics"
+          className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4"
+        >
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-xl border border-border bg-surface-elevated p-5 transition-colors hover:border-border-strong"
+            >
+              <p className="font-serif text-3xl font-normal tracking-tight text-foreground">
+                {stat.value}
+              </p>
+              <p className="mt-1.5 text-sm font-medium text-foreground">
+                {stat.label}
+              </p>
+              <p className="mt-0.5 text-xs leading-relaxed text-subtle">
+                {stat.detail}
+              </p>
             </div>
-          </motion.div>
+          ))}
         </div>
       </div>
     </section>
