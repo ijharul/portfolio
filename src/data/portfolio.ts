@@ -76,7 +76,8 @@ export interface CertificationItem {
 }
 
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://ijharul.dev";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://ijharul-haque.vercel.app";
 
 export const profile = {
   name: "Ijharul Haque",
@@ -252,7 +253,7 @@ export const projects: ProjectItem[] = [
     image: "/campus-nexus.png",
     imageAlt: "Campus Nexus alumni association platform screenshot",
     github: "https://github.com/ijharul/Campus-Nexus",
-    demo: "https://campus-nexus-ten.vercel.app/login",
+    demo: "https://campus-nexus-ten.vercel.app",
   },
   {
     slug: "devflow",
@@ -277,7 +278,7 @@ export const projects: ProjectItem[] = [
     tech: ["React.js", "Node.js", "MongoDB", "JWT", "OAuth 2.0", "bcrypt"],
     image: "/vaultx.png",
     imageAlt: "VaultX secure password manager screenshot",
-    github: "https://github.com/ijharul/VaultX",
+    github: "https://github.com/ijharul/passop",
     demo: "https://passop-flame.vercel.app/",
   },
 ];
