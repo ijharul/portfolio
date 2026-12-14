@@ -46,7 +46,7 @@ const initialValues: FormValues = {
 
 function buildMailtoHref(
   fallbackEmail: string,
-  values: Pick<FormValues, "name" | "email" | "subject" | "message">
+  values: Pick<FormValues, "name" | "email" | "subject" | "message">,
 ): string {
   const cleanSubject = values.subject.trim() || "Portfolio Inquiry";
   const bodySegments = [values.message.trim()];
@@ -126,7 +126,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
         setStatus("success");
         setFeedback(
           data?.message ??
-            "Message sent. Thank you for reaching out — I will reply soon."
+            "Message sent. Thank you for reaching out — I will reply soon.",
         );
         setValues(initialValues);
         return;
@@ -137,7 +137,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
         setFeedback(
           data?.error ??
             data?.message ??
-            "Automated email delivery is not configured on this deployment yet. You can send your drafted message directly using your email app."
+            "Automated email delivery is not configured on this deployment yet. You can send your drafted message directly using your email app.",
         );
         return;
       }
@@ -146,7 +146,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
       setFeedback(
         data?.error ??
           data?.message ??
-          "Could not send your message right now. Please try again or email directly."
+          "Could not send your message right now. Please try again or email directly.",
       );
     } catch (error) {
       if (
@@ -158,7 +158,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
 
       setStatus("error");
       setFeedback(
-        "A network error interrupted submission. Check your connection and try again."
+        "A network error interrupted submission. Check your connection and try again.",
       );
     } finally {
       if (abortControllerRef.current === controller) {
@@ -176,14 +176,24 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
   const mailtoHref = buildMailtoHref(fallbackEmail, values);
 
   const inputClassName =
-    "mt-1.5 block w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-subtle transition-colors hover:border-border-strong focus:border-accent disabled:cursor-not-allowed disabled:opacity-60";
+    "mt-2 block w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-subtle transition-colors hover:border-border-strong focus:border-accent disabled:cursor-not-allowed disabled:opacity-60";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-border bg-surface-elevated p-6 shadow-xs sm:p-8"
+      className="rounded-3xl border border-border bg-surface-elevated p-6 shadow-sm sm:p-8 lg:p-10"
       noValidate={false}
     >
+      <div className="mb-6 border-b border-border pb-5">
+        <h3 className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+          Send a Direct Message
+        </h3>
+        <p className="mt-1.5 text-sm text-muted">
+          Share role details, interview availability, or a concise engineering
+          brief.
+        </p>
+      </div>
+
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-website">Website</label>
         <input
@@ -204,7 +214,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
         <div>
           <label
             htmlFor="contact-name"
-            className="block text-xs font-medium uppercase tracking-[0.12em] text-subtle"
+            className="block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-subtle"
           >
             Name
           </label>
@@ -229,7 +239,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
         <div>
           <label
             htmlFor="contact-email"
-            className="block text-xs font-medium uppercase tracking-[0.12em] text-subtle"
+            className="block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-subtle"
           >
             Email
           </label>
@@ -254,7 +264,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
       <div className="mt-5">
         <label
           htmlFor="contact-subject"
-          className="block text-xs font-medium uppercase tracking-[0.12em] text-subtle"
+          className="block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-subtle"
         >
           Subject
         </label>
@@ -277,12 +287,17 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
       </div>
 
       <div className="mt-5">
-        <label
-          htmlFor="contact-message"
-          className="block text-xs font-medium uppercase tracking-[0.12em] text-subtle"
-        >
-          Message
-        </label>
+        <div className="flex items-center justify-between gap-2">
+          <label
+            htmlFor="contact-message"
+            className="block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-subtle"
+          >
+            Message
+          </label>
+          <span className="font-mono text-[11px] text-subtle">
+            {values.message.length} / 3000
+          </span>
+        </div>
         <textarea
           id="contact-message"
           name="message"
@@ -301,16 +316,18 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
         />
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-6 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-subtle">
           Direct to{" "}
-          <span className="font-mono text-muted">{fallbackEmail}</span>
+          <span className="break-all font-mono text-muted">
+            {fallbackEmail}
+          </span>
         </p>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-xs transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           {isSubmitting ? (
             <>
@@ -354,9 +371,12 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
                 <p className="leading-relaxed text-muted">{feedback}</p>
                 <a
                   href={mailtoHref}
-                  className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-surface-elevated px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-accent/40 hover:bg-surface-hover"
+                  className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-surface-elevated px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:border-accent/50 hover:bg-surface-hover"
                 >
-                  <Mail className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  <Mail
+                    className="h-3.5 w-3.5 text-accent"
+                    aria-hidden="true"
+                  />
                   <span>Open in Email App</span>
                 </a>
               </div>
@@ -377,14 +397,14 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
                   <button
                     type="button"
                     onClick={() => void submitMessage()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-surface-elevated px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent/40 hover:bg-surface-hover"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-surface-elevated px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-accent/50 hover:bg-surface-hover"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Retry</span>
                   </button>
                   <a
                     href={mailtoHref}
-                    className="text-xs font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent-hover hover:decoration-accent"
+                    className="text-xs font-semibold text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent-hover hover:decoration-accent"
                   >
                     Or open in email app
                   </a>

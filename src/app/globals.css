@@ -20,52 +20,52 @@
   --color-highlight-soft: var(--highlight-soft);
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, Cambria, "Times New Roman", serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
   color-scheme: light;
-  --background: #f6f3ee;
-  --surface: #efeae2;
-  --surface-elevated: #fdfcfa;
-  --surface-hover: #e7e1d7;
-  --foreground: #1b1917;
-  --muted: #524d47;
-  --subtle: #736c64;
-  --border: #dfd8cd;
-  --border-strong: #c6bdb0;
-  --accent: #1d4d45;
-  --accent-hover: #153a34;
-  --accent-soft: #e3eeeb;
-  --accent-foreground: #faf8f4;
-  --highlight: #9a4a12;
-  --highlight-soft: #f5e8da;
+  --background: #fafaf8;
+  --surface: #f2f1ec;
+  --surface-elevated: #ffffff;
+  --surface-hover: #eae8e1;
+  --foreground: #111214;
+  --muted: #4b4e55;
+  --subtle: #6b707a;
+  --border: #e4e2dc;
+  --border-strong: #cbc8bf;
+  --accent: #0f5c4d;
+  --accent-hover: #0b463b;
+  --accent-soft: #e2f2ee;
+  --accent-foreground: #ffffff;
+  --highlight: #c2410c;
+  --highlight-soft: #fff0e6;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --background: #141311;
-  --surface: #1c1a17;
-  --surface-elevated: #23201c;
-  --surface-hover: #2a2621;
-  --foreground: #f2ede4;
-  --muted: #b0a99f;
-  --subtle: #8c847a;
-  --border: #2e2a25;
-  --border-strong: #433d36;
-  --accent: #6ab5a4;
-  --accent-hover: #82c7b7;
-  --accent-soft: #1a2d29;
-  --accent-foreground: #101715;
-  --highlight: #e2a458;
-  --highlight-soft: #2c2216;
+  --background: #0e0f11;
+  --surface: #15171a;
+  --surface-elevated: #1c1f24;
+  --surface-hover: #23272e;
+  --foreground: #f4f5f7;
+  --muted: #a6acb6;
+  --subtle: #828996;
+  --border: #272b32;
+  --border-strong: #3b414c;
+  --accent: #38b296;
+  --accent-hover: #4ac8ab;
+  --accent-soft: #122b25;
+  --accent-foreground: #071310;
+  --highlight: #f0a54a;
+  --highlight-soft: #2c2113;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.25rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -88,6 +88,13 @@
   }
 }
 
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
 @keyframes role-enter {
   from {
     opacity: 0;
@@ -100,7 +107,7 @@
 }
 
 .animate-role-enter {
-  animation: role-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: role-enter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

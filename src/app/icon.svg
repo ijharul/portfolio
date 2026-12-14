@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#1d4d45" />
+  <rect width="64" height="64" rx="14" fill="#0f5c4d" />
   <text
     x="50%"
     y="54%"
     dominant-baseline="middle"
     text-anchor="middle"
-    fill="#faf8f4"
-    font-family="Georgia, Cambria, serif"
-    font-size="30"
-    font-weight="600"
+    fill="#ffffff"
+    font-family="ui-sans-serif, system-ui, -apple-system, sans-serif"
+    font-size="28"
+    font-weight="700"
     letter-spacing="-1"
   >IH</text>
 </svg>

@@ -6,7 +6,7 @@ interface RoleRotatorProps {
   roles: readonly string[];
 }
 
-const ROTATION_INTERVAL_MS = 3200;
+const ROTATION_INTERVAL_MS = 3000;
 
 export default function RoleRotator({ roles }: RoleRotatorProps) {
   const [index, setIndex] = useState(0);
@@ -46,21 +46,21 @@ export default function RoleRotator({ roles }: RoleRotatorProps) {
 
   return (
     <span
-      className="relative inline-flex h-[1.45em] items-center overflow-hidden align-bottom whitespace-nowrap"
+      className="relative inline-flex h-[1.35em] max-w-full items-center overflow-hidden align-bottom whitespace-nowrap"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       <span className="sr-only">{roles[0]}</span>
       <span
         aria-hidden="true"
-        className="pointer-events-none invisible pr-[0.12em] font-serif italic whitespace-nowrap select-none"
+        className="pointer-events-none invisible pr-[0.06em] font-display font-semibold whitespace-nowrap select-none"
       >
         {longestRole}
       </span>
       <span
         key={currentRole}
         aria-hidden="true"
-        className="animate-role-enter absolute inset-y-0 left-0 inline-flex items-center pr-[0.12em] font-serif italic whitespace-nowrap text-accent"
+        className="animate-role-enter absolute inset-y-0 left-0 inline-flex items-center pr-[0.06em] font-display font-semibold whitespace-nowrap text-accent underline decoration-accent/40 decoration-2 underline-offset-4"
       >
         {currentRole}
       </span>

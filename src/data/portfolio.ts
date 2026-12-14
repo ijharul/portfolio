@@ -9,38 +9,58 @@ export interface StatItem {
   detail: string;
 }
 
+export interface ExperienceProduct {
+  name: string;
+  tagline: string;
+  status: string;
+  description: string;
+  highlights: string[];
+  stack: string[];
+}
+
 export interface ExperienceItem {
-  role: string;
-  organization: string;
+  heading: string;
+  subheading: string;
   period: string;
   location?: string;
   type: "Internship" | "Hackathon" | "Open Source";
   current?: boolean;
   summary: string;
   highlights: string[];
+  products?: ExperienceProduct[];
   stack?: string[];
 }
 
-export type ProjectCategory = "Full Stack" | "Data & Systems";
+export type ProjectFilterTag = "Full-Stack" | "Security & Auth" | "Real-Time & API";
 
 export interface ProjectItem {
   slug: string;
   title: string;
   subtitle: string;
-  category: ProjectCategory;
+  domain: string;
+  filterTags: ProjectFilterTag[];
   year: string;
   description: string;
   highlights: string[];
   tech: string[];
-  image?: string;
-  imageAlt?: string;
+  image: string;
+  imageAlt: string;
   github: string;
-  demo?: string;
-  featured?: boolean;
+  demo: string;
 }
 
 export interface SkillGroup {
+  id:
+    | "languages"
+    | "frontend"
+    | "backend"
+    | "security"
+    | "databases"
+    | "core-cs"
+    | "systems"
+    | "tools";
   category: string;
+  summary: string;
   items: string[];
 }
 
@@ -50,10 +70,12 @@ export interface EducationItem {
   board: string;
   period: string;
   score: string;
+  primary?: boolean;
 }
 
 export interface AchievementItem {
-  title: string;
+  heading: string;
+  subheading: string;
   year: string;
   detail: string;
   url?: string;
@@ -77,16 +99,17 @@ export const profile = {
   dynamicRoles: [
     "Full-Stack Developer",
     "Backend & API Engineer",
-    "Java & C++ Programmer",
-    "Software Engineer Intern",
+    "Java & C++ Developer",
+    "SDE Intern @ YoForex",
   ],
   tagline:
-    "Final-year B.Tech CSE undergraduate and Software Engineer Intern at YoForex, Kolkata — building scalable full-stack applications, REST APIs, and data-backed systems. Open for internship and full-time SDE roles.",
+    "Software Engineer Intern at YoForex, Kolkata — building the RTX5 algorithmic trading platform and Blog_Forge super-admin portal alongside scalable full-stack web apps. Open for internship and full-time roles.",
   bio: [
-    "I am a final-year Computer Science undergraduate at Techno Main Salt Lake, Kolkata (2023–2027) and currently working as a Software Engineer Intern at YoForex in Kolkata, maintaining multi-site administrative platforms and end-to-end backend workflows.",
-    "With 350+ DSA and 60+ SQL problems solved on LeetCode, I build reliable web applications using Java, C++, JavaScript, React, Next.js, Node.js, and SQL/MongoDB — focused on clean API architecture, authentication security, and measurable performance.",
+    "I engineer production full-stack applications, modular REST APIs, and scalable admin platforms — currently working as a Software Engineer Intern at YoForex in Kolkata across RTX5 (an MQL5-inspired algorithmic trading & marketplace platform) and the Blog_Forge blog-generation super-admin portal.",
+    "Backed by 350+ DSA and 60+ SQL problems solved on LeetCode alongside strong CS fundamentals in Java, C++, DBMS, and System Design, I focus on shipping clean, fast, dependable software.",
   ],
   location: "Kolkata, West Bengal, India",
+  shortLocation: "Kolkata, India",
   email: "haqueijharul0786@gmail.com",
   phone: "+91 76349 27980",
   phoneHref: "tel:+917634927980",
@@ -112,13 +135,13 @@ export const navItems: NavItem[] = [
 export const stats: StatItem[] = [
   {
     value: "350+",
-    label: "DSA Solved",
-    detail: "LeetCode algorithms & structures",
+    label: "DSA Problems",
+    detail: "Solved on LeetCode",
   },
   {
     value: "60+",
-    label: "SQL Solved",
-    detail: "Queries, joins & optimization",
+    label: "SQL Problems",
+    detail: "Joins, windows & DBMS",
   },
   {
     value: "7.65",
@@ -134,46 +157,95 @@ export const stats: StatItem[] = [
 
 export const experiences: ExperienceItem[] = [
   {
-    role: "Software Engineer Intern",
-    organization: "YoForex",
+    heading: "Software Engineer Intern",
+    subheading: "YoForex",
     period: "Dec 2026 – Present",
     location: "Kolkata, India",
     type: "Internship",
     current: true,
     summary:
-      "Maintaining and extending Blog_Forge, a super-admin portal for multi-site monitoring, content operations, and issue tracking.",
+      "Shipping production web platforms for YoForex across two flagship systems: building the RTX5 MQL5-inspired algorithmic trading platform and maintaining the Blog_Forge blog-generation super-admin portal.",
     highlights: [
-      "Maintained Blog_Forge, a centralized super-admin portal handling multi-site monitoring, publishing workflows, and issue tracking.",
-      "Built dynamic action controls (like, edit, publish) synchronized with reliable backend state updates.",
-      "Designed and shipped new administrative sections and views with end-to-end REST API integration.",
+      "Building RTX5, an MQL5-style trading platform & marketplace supporting Expert Advisors (trading robots), technical indicators, and signal workflows.",
+      "Maintained Blog_Forge, a blog-generation super-admin portal for multi-site monitoring, publishing pipelines, and issue tracking.",
+      "Engineered dynamic action controls (like, edit, publish), administrative views, and end-to-end REST API state synchronization.",
     ],
-    stack: ["React.js", "Node.js", "REST APIs", "Admin Systems"],
+    products: [
+      {
+        name: "RTX5",
+        tagline: "MQL5-Inspired Algorithmic Trading & Marketplace Platform",
+        status: "Current Project",
+        description:
+          "Developing core full-stack modules for an MQL5-style trading ecosystem built around Expert Advisors (EAs), technical indicators, trading signals, and marketplace discovery.",
+        highlights: [
+          "Building marketplace views and workflows for trading robots (EAs), custom indicators, and strategy tools.",
+          "Implementing trader account dashboards, signal tracking flows, and responsive interactive UI components.",
+          "Integrating modular REST APIs, role-based permissions, and clean backend data models for trading utilities.",
+        ],
+        stack: [
+          "React.js",
+          "Node.js",
+          "Express.js",
+          "REST APIs",
+          "MQL5-Style Marketplace",
+          "Trading Signals & EAs",
+        ],
+      },
+      {
+        name: "Blog_Forge",
+        tagline: "Blog Generation Super-Admin Portal",
+        status: "Production",
+        description:
+          "Maintained and extended a centralized super-admin portal orchestrating automated blog generation, multi-site monitoring, content publishing, and issue tracking.",
+        highlights: [
+          "Maintained multi-site monitoring, automated blog generation workflows, and centralized issue tracking.",
+          "Built dynamic action controls (like, edit, publish) paired with reliable backend state updates.",
+          "Designed and shipped new administrative sections and operational dashboards with end-to-end API integration.",
+        ],
+        stack: [
+          "React.js",
+          "Node.js",
+          "REST APIs",
+          "Super-Admin Portal",
+          "Blog Generation CMS",
+        ],
+      },
+    ],
+    stack: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "RTX5 Trading Platform",
+      "Blog_Forge Super-Admin",
+      "RBAC",
+    ],
   },
   {
-    role: "National Level Finalist",
-    organization: "Smart India Hackathon 2025",
+    heading: "Smart India Hackathon 2025",
+    subheading: "National Level Finalist",
     period: "2025",
     location: "India",
     type: "Hackathon",
     summary:
-      "Reached the national finals of India's flagship engineering hackathon with a production-style full-stack software prototype.",
+      "Selected for the national finale of India's flagship engineering hackathon with a production-style full-stack software prototype.",
     highlights: [
       "Architected and delivered an end-to-end web platform addressing real-world institutional workflows under national evaluation.",
-      "Collaborated across backend API design, authentication, database modeling, and responsive frontend delivery.",
+      "Owned backend API design, JWT role-based access control, MongoDB schema modeling, and responsive frontend delivery.",
     ],
-    stack: ["MERN Stack", "REST APIs", "RBAC"],
+    stack: ["MERN Stack", "REST APIs", "JWT / RBAC", "MongoDB"],
   },
   {
-    role: "Level 4 Open Source Contributor",
-    organization: "Hacktoberfest 2024",
+    heading: "Hacktoberfest 2024",
+    subheading: "Level 4 Open Source Contributor",
     period: "2024",
     location: "Remote",
     type: "Open Source",
     summary:
-      "Contributed accepted pull requests across community web and developer-tooling repositories using structured Git/GitHub workflows.",
+      "Contributed accepted pull requests across community web and developer-tooling repositories using collaborative Git workflows.",
     highlights: [
-      "Completed 4+ merged pull requests covering bug fixes, UI improvements, and feature modules.",
-      "Followed repository conventions, code reviews, and issue-tracking standards across public codebases.",
+      "Completed 4+ merged pull requests covering bug fixes, UI refinements, and modular feature additions.",
+      "Followed strict code review standards, branching conventions, and issue-tracking workflows across public codebases.",
     ],
     stack: ["Git", "GitHub", "JavaScript", "React.js"],
   },
@@ -183,16 +255,16 @@ export const projects: ProjectItem[] = [
   {
     slug: "campus-nexus",
     title: "Campus Nexus",
-    subtitle: "Alumni Association Platform",
-    category: "Full Stack",
+    subtitle: "Alumni Association & Networking Platform",
+    domain: "campus-nexus-ten.vercel.app",
+    filterTags: ["Full-Stack", "Security & Auth", "Real-Time & API"],
     year: "2025",
-    featured: true,
     description:
-      "Full-stack institutional platform connecting students, alumni, and administrators with event management, mentorship, donations, and real-time messaging.",
+      "Full-stack institutional platform connecting students, alumni, and administrators with events, mentorship directories, donation workflows, and live messaging.",
     highlights: [
-      "Designed modular REST APIs for authentication, events, donations, and alumni directory management.",
-      "Implemented JWT authentication with Role-Based Access Control (RBAC) across multiple user roles.",
-      "Built real-time Socket.io chat and optimized MongoDB schemas for concurrent queries.",
+      "Designed modular REST APIs powering authentication, events, donations, and alumni profiles.",
+      "Implemented JWT authentication with Role-Based Access Control (RBAC) across student, alumni, and admin roles.",
+      "Built real-time Socket.io chat and tuned MongoDB schemas for responsive concurrent queries.",
     ],
     tech: [
       "React.js",
@@ -209,18 +281,18 @@ export const projects: ProjectItem[] = [
     demo: "https://campus-nexus-ten.vercel.app/login",
   },
   {
-    slug: "devflow-ai",
+    slug: "devflow",
     title: "DevFlow",
-    subtitle: "Developer Workflow & System Design Workspace",
-    category: "Full Stack",
+    subtitle: "Developer Workflow & System Architecture Workspace",
+    domain: "devflow-ai-rust.vercel.app",
+    filterTags: ["Full-Stack", "Security & Auth"],
     year: "2025",
-    featured: true,
     description:
-      "Client-server developer workspace for drafting system architectures, debugging backend workflows, and managing cloud deployments.",
+      "Client-server developer workspace built for drafting system architectures, debugging backend workflows, and managing cloud-deployed web services.",
     highlights: [
-      "Architected full-stack REST services backed by MongoDB Atlas with automated CI/CD on Vercel and Render.",
-      "Implemented Google and GitHub OAuth 2.0 authentication with JWT-based session management.",
-      "Engineered low-latency API endpoints and clean workflow tooling for architecture reviews.",
+      "Architected scalable REST APIs backed by MongoDB Atlas and deployed across Vercel and Render.",
+      "Implemented Google and GitHub OAuth 2.0 login flows with JWT-backed session handling.",
+      "Optimized backend endpoints and response formatting for crisp, low-latency interactive sessions.",
     ],
     tech: [
       "React.js",
@@ -229,7 +301,7 @@ export const projects: ProjectItem[] = [
       "MongoDB Atlas",
       "OAuth 2.0",
       "REST APIs",
-      "CI/CD",
+      "Vercel",
     ],
     image: "/devflow-ai.png",
     imageAlt: "DevFlow developer platform interface screenshot",
@@ -239,16 +311,16 @@ export const projects: ProjectItem[] = [
   {
     slug: "vaultx",
     title: "VaultX",
-    subtitle: "Zero-Knowledge Secure Password Manager",
-    category: "Full Stack",
+    subtitle: "Zero-Knowledge Encrypted Password Manager",
+    domain: "passop-flame.vercel.app",
+    filterTags: ["Full-Stack", "Security & Auth"],
     year: "2025",
-    featured: true,
     description:
-      "Full-stack credential vault built around client-side encryption, bcrypt hashing, and hardened CRUD APIs for private secret management.",
+      "Security-first credential vault combining client-side encryption, bcrypt hashing, and validated CRUD APIs for private password storage and auditing.",
     highlights: [
-      "Secured user accounts with JWT, Google OAuth 2.0, bcrypt password hashing, and client-side encryption.",
-      "Built validated REST endpoints for creating, updating, retrieving, and auditing encrypted records.",
-      "Added password generation, session auto-lock, and credential breach-detection utilities.",
+      "Protected user vaults with client-side encryption, JWT sessions, Google OAuth 2.0, and bcrypt hashing.",
+      "Built modular REST endpoints for encrypted record creation, updates, retrieval, and access validation.",
+      "Engineered strong password generation, inactivity auto-lock, and credential breach checks.",
     ],
     tech: [
       "React.js",
@@ -267,16 +339,16 @@ export const projects: ProjectItem[] = [
   {
     slug: "skycast",
     title: "SkyCast",
-    subtitle: "Real-Time Weather Forecast Application",
-    category: "Full Stack",
+    subtitle: "Real-Time Weather Forecast Web App",
+    domain: "weather-web-tan-two.vercel.app",
+    filterTags: ["Real-Time & API"],
     year: "2024",
-    featured: true,
     description:
-      "Responsive weather web application consuming live OpenWeather REST endpoints for real-time temperature, humidity, wind speed, and atmospheric conditions.",
+      "Fast, responsive weather application consuming live OpenWeather REST endpoints for real-time temperature, humidity, wind speed, and city conditions.",
     highlights: [
-      "Built city search with input validation and graceful error states for invalid or failed API requests.",
-      "Parsed live JSON weather payloads and updated dynamic interface states cleanly across screen sizes.",
-      "Deployed on Vercel with continuous GitHub integration.",
+      "Implemented city search with input validation and graceful error handling for invalid or failed API calls.",
+      "Parsed live JSON payloads and rendered dynamic weather states across mobile and desktop screens.",
+      "Shipped as a clean zero-bloat web app deployed on Vercel with GitHub integration.",
     ],
     tech: ["JavaScript", "HTML5", "CSS3", "OpenWeather API", "REST / JSON"],
     image: "/weather.png",
@@ -284,87 +356,25 @@ export const projects: ProjectItem[] = [
     github: "https://github.com/ijharul/Weather-web",
     demo: "https://weather-web-tan-two.vercel.app/",
   },
-  {
-    slug: "realtime-data-streaming",
-    title: "Real-Time Data Streaming Platform",
-    subtitle: "Distributed Ingestion & Processing Pipeline",
-    category: "Data & Systems",
-    year: "2025",
-    description:
-      "Containerized streaming architecture ingesting live event streams via Apache Kafka and processing distributed workloads with Spark, HDFS, Hive, and Airflow.",
-    highlights: [
-      "Orchestrated streaming ingestion and batch analytics workflows using Apache Airflow.",
-      "Combined Spark processing, Hadoop HDFS storage, and Hive structured querying inside Docker.",
-    ],
-    tech: [
-      "Python",
-      "Apache Kafka",
-      "Apache Spark",
-      "Hadoop HDFS",
-      "Hive",
-      "Airflow",
-      "Docker",
-    ],
-    github: "https://github.com/ijharul?tab=repositories",
-  },
-  {
-    slug: "scalable-etl-pipeline",
-    title: "Scalable ETL Data Pipeline",
-    subtitle: "Cloud Batch Transformation & Warehousing",
-    category: "Data & Systems",
-    year: "2025",
-    description:
-      "Modular Python and PySpark ETL workflow automating data extraction, validation, transformation, and loading across AWS S3, MongoDB, and Amazon Redshift.",
-    highlights: [
-      "Scheduled reproducible transformation DAGs with Apache Airflow and distributed PySpark jobs.",
-      "Separated operational NoSQL storage (MongoDB) from analytical warehousing (Amazon Redshift).",
-    ],
-    tech: ["Python", "PySpark", "Apache Airflow", "AWS S3", "MongoDB", "Redshift"],
-    github: "https://github.com/ijharul?tab=repositories",
-  },
-  {
-    slug: "retail-sales-analytics",
-    title: "Retail & Superstore Analytics Suite",
-    subtitle: "BI Dashboard, Python EDA & SQL Analysis",
-    category: "Data & Systems",
-    year: "2025",
-    description:
-      "End-to-end business intelligence project combining interactive Power BI DAX dashboards, Python exploratory analysis, and MySQL window-function reporting.",
-    highlights: [
-      "Built KPI cards, DAX margin measures, and regional drill-downs in Power BI with Power Query.",
-      "Paired Pandas/NumPy data cleaning pipelines with structured MySQL cohort and revenue queries.",
-    ],
-    tech: ["Power BI", "DAX", "Python", "Pandas", "MySQL", "SQL", "Excel"],
-    github: "https://github.com/ijharul?tab=repositories",
-  },
-  {
-    slug: "linux-sysadmin-automation",
-    title: "Linux SysAdmin & Bash Automation",
-    subtitle: "Server Configuration & Operational Tooling",
-    category: "Data & Systems",
-    year: "2025",
-    description:
-      "Shell automation suite for Ubuntu Linux servers covering resource monitoring, timestamped backups, user/group permissions, SSH/SFTP, and Apache hosting.",
-    highlights: [
-      "Authored Bash scripts generating CPU, memory, and disk health reports alongside automated backups.",
-      "Configured SSH/SFTP connectivity, file permissions, networking checks, and Apache web serving.",
-    ],
-    tech: ["Ubuntu Linux", "Bash", "SSH / SFTP", "Apache", "TCP/IP", "Git"],
-    github: "https://github.com/ijharul?tab=repositories",
-  },
 ];
 
 export const skillGroups: SkillGroup[] = [
   {
+    id: "languages",
     category: "Languages",
+    summary: "Core programming & query languages",
     items: ["Java", "C++", "JavaScript", "TypeScript", "Python", "SQL"],
   },
   {
+    id: "frontend",
     category: "Frontend",
-    items: ["React.js", "Next.js", "Tailwind CSS", "Redux", "HTML5", "CSS3"],
+    summary: "Component UI & responsive styling",
+    items: ["React.js", "Tailwind CSS", "HTML5", "CSS3", "Responsive Design"],
   },
   {
+    id: "backend",
     category: "Backend & APIs",
+    summary: "Server architecture & real-time systems",
     items: [
       "Node.js",
       "Express.js",
@@ -374,23 +384,29 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    id: "security",
     category: "Security & Auth",
+    summary: "Identity, encryption & access control",
     items: [
       "JWT",
       "OAuth 2.0",
-      "Role-Based Access Control (RBAC)",
+      "RBAC",
       "bcrypt",
       "Client-Side Encryption",
     ],
   },
   {
+    id: "databases",
     category: "Databases",
-    items: ["MongoDB", "MongoDB Atlas", "MySQL", "Oracle SQL", "Database Modeling"],
+    summary: "Relational & document persistence",
+    items: ["MongoDB", "MongoDB Atlas", "MySQL", "Oracle SQL", "Schema Modeling"],
   },
   {
+    id: "core-cs",
     category: "Core CS & Testing",
+    summary: "Foundations & reliability practices",
     items: [
-      "Data Structures & Algorithms",
+      "DSA",
       "OOP",
       "DBMS",
       "Operating Systems",
@@ -401,18 +417,23 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    category: "Systems, Data & DevOps",
+    id: "systems",
+    category: "Product Systems",
+    summary: "Production platforms built at YoForex",
     items: [
-      "Linux & Bash",
-      "Docker",
-      "Git & GitHub",
-      "CI/CD",
-      "Vercel",
-      "Render",
-      "Power BI",
-      "Pandas & NumPy",
-      "Apache Spark & Kafka",
+      "RTX5 Trading Platform (MQL5-Style)",
+      "Blog Generation Super-Admin",
+      "Trading Marketplace & Signals UI",
+      "Multi-Site Admin Dashboards",
+      "Content Publishing Workflows",
+      "Backend State Sync",
     ],
+  },
+  {
+    id: "tools",
+    category: "Tools & Cloud",
+    summary: "Version control, containers & hosting",
+    items: ["Git", "GitHub", "Docker", "Postman", "VS Code", "Vercel", "Render"],
   },
 ];
 
@@ -423,6 +444,7 @@ export const education: EducationItem[] = [
     board: "MAKAUT",
     period: "Sep 2023 – Jun 2027",
     score: "7.65 / 10 CGPA",
+    primary: true,
   },
   {
     degree: "Class XII (Higher Secondary)",
@@ -436,33 +458,37 @@ export const education: EducationItem[] = [
     institution: "Transcendence International School, Chakia, Bihar",
     board: "CBSE",
     period: "2020",
-    score: "75.5%",
+    score: "75.6%",
   },
 ];
 
 export const achievements: AchievementItem[] = [
   {
-    title: "350+ DSA & 60+ SQL Problems Solved",
+    heading: "350+ DSA & 60+ SQL Problems",
+    subheading: "LeetCode Competitive Practice",
     year: "Ongoing",
     detail:
-      "Consistent algorithmic and relational-query problem solving on LeetCode across trees, graphs, dynamic programming, and SQL optimization.",
+      "Consistent algorithmic and SQL problem solving across trees, graphs, dynamic programming, and query optimization.",
     url: "https://leetcode.com/u/ijharul/",
-    urlLabel: "Verify on LeetCode",
+    urlLabel: "Verify Profile on LeetCode",
   },
   {
-    title: "Smart India Hackathon 2025 — National Level Finalist",
+    heading: "Smart India Hackathon 2025",
+    subheading: "National Level Finalist",
     year: "2025",
     detail:
       "Selected for the national finale after designing and presenting an end-to-end full-stack software prototype.",
   },
   {
-    title: "INTRA Hackathon — 2nd Place",
+    heading: "INTRA Hackathon 2024",
+    subheading: "2nd Place Winner",
     year: "2024",
     detail:
       "Runner-up in the campus-wide software prototyping competition for building a scalable web platform.",
   },
   {
-    title: "Hacktoberfest 2024 — Level 4 Contributor",
+    heading: "Hacktoberfest 2024",
+    subheading: "Level 4 Open Source Contributor",
     year: "2024",
     detail:
       "Recognized for 4+ accepted pull requests across open-source GitHub repositories.",
@@ -485,7 +511,7 @@ export const certifications: CertificationItem[] = [
   {
     title: "Introduction to Machine Learning",
     issuer: "NPTEL",
-    detail: "Certified Course · Supervised & Unsupervised Learning Foundations",
+    detail: "Certified Course · Supervised & Unsupervised ML Foundations",
   },
   {
     title: "Software Engineering",

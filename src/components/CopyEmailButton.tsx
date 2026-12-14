@@ -87,10 +87,10 @@ export default function CopyEmailButton({
       aria-label={
         copied ? "Email copied to clipboard" : `Copy email address ${email}`
       }
-      className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors ${
+      className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors ${
         copied
           ? "border-accent bg-accent-soft text-accent"
-          : "border-border bg-surface text-muted hover:border-border-strong hover:bg-surface-hover hover:text-foreground"
+          : "border-border-strong bg-surface-elevated text-muted hover:border-accent hover:text-accent"
       } ${className ?? ""}`}
     >
       {copied ? (

@@ -1,25 +1,31 @@
 import type { Metadata } from "next";
 import {
   JetBrains_Mono,
-  Newsreader,
   Plus_Jakarta_Sans,
+  Space_Grotesk,
 } from "next/font/google";
 import "./globals.css";
-import { education, experiences, profile, siteUrl, stats } from "@/data/portfolio";
+import {
+  education,
+  experiences,
+  profile,
+  siteUrl,
+  stats,
+} from "@/data/portfolio";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MobileBottomNav from "@/components/MobileBottomNav";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -50,19 +56,18 @@ export const metadata: Metadata = {
     "Software Engineer",
     "Software Engineer Intern",
     "Full-Stack Developer",
-    "YoForex Kolkata",
-    "Techno Main Salt Lake",
-    "TMSL",
-    "Kolkata",
+    "MERN Stack",
     "React",
-    "Next.js",
     "Node.js",
+    "Express.js",
     "REST APIs",
     "Java",
     "C++",
     "SQL",
     "MongoDB",
-    "MERN Stack",
+    "YoForex",
+    "Techno Main Salt Lake",
+    "Kolkata",
     "Data Structures and Algorithms",
   ],
   authors: [{ name: profile.name, url: siteUrl }],
@@ -100,12 +105,12 @@ const personJsonLd = {
   "@type": "Person",
   name: profile.name,
   jobTitle: currentRole
-    ? `${currentRole.role} · ${profile.role}`
+    ? `${currentRole.heading} · ${profile.role}`
     : profile.role,
   description: `Final-year B.Tech CSE undergraduate at ${
     primaryEducation?.institution ?? "Techno Main Salt Lake, Kolkata"
-  } (TMSL) and ${currentRole?.role ?? "Software Engineer Intern"} at ${
-    currentRole?.organization ?? "YoForex"
+  } and ${currentRole?.heading ?? "Software Engineer Intern"} at ${
+    currentRole?.subheading ?? "YoForex"
   }, Kolkata with ${dsaStat?.value ?? "350+"} DSA and ${
     sqlStat?.value ?? "60+"
   } SQL problems solved on LeetCode.`,
@@ -129,7 +134,7 @@ const personJsonLd = {
   },
   worksFor: {
     "@type": "Organization",
-    name: currentRole?.organization ?? "YoForex",
+    name: currentRole?.subheading ?? "YoForex",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Kolkata",
@@ -138,6 +143,7 @@ const personJsonLd = {
   },
   knowsAbout: [
     "Full-Stack Web Development",
+    "MERN Stack",
     "REST API Design",
     "Data Structures and Algorithms",
     "Java",
@@ -145,8 +151,8 @@ const personJsonLd = {
     "JavaScript",
     "TypeScript",
     "React.js",
-    "Next.js",
     "Node.js",
+    "Express.js",
     "SQL",
     "MongoDB",
   ],
@@ -162,13 +168,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:border focus:border-accent focus:bg-surface-elevated focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:border focus:border-accent focus:bg-surface-elevated focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-sm"
         >
           Skip to content
         </a>
@@ -190,6 +196,7 @@ export default function RootLayout({
               {children}
             </main>
             <Footer />
+            <MobileBottomNav />
           </div>
         </ThemeProvider>
       </body>
