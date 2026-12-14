@@ -7,6 +7,7 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  MessageCircle,
 } from "lucide-react";
 import { profile, stats } from "@/data/portfolio";
 import CopyEmailButton from "./CopyEmailButton";
@@ -24,6 +25,12 @@ const socialLinks = [
     label: "LeetCode",
     href: profile.social.leetcode,
     icon: Code2,
+    external: true,
+  },
+  {
+    label: "WhatsApp",
+    href: profile.whatsappUrl,
+    icon: MessageCircle,
     external: true,
   },
   { label: "Email", href: `mailto:${profile.email}`, icon: Mail, external: false },

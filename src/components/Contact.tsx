@@ -1,4 +1,10 @@
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import {
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 import { profile } from "@/data/portfolio";
 import ContactForm from "./ContactForm";
 
@@ -70,6 +76,25 @@ export default function Contact() {
               </div>
 
               <div className="flex items-center gap-3">
+                <MessageCircle
+                  className="h-4 w-4 shrink-0 text-accent"
+                  aria-hidden="true"
+                />
+                <dt className="sr-only">WhatsApp</dt>
+                <dd>
+                  <a
+                    href={profile.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-foreground underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                  >
+                    <span>Open in WhatsApp</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+
+              <div className="flex items-center gap-3">
                 <MapPin className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 <dt className="sr-only">Location</dt>
                 <dd className="text-muted">{profile.location}</dd>
@@ -94,7 +119,10 @@ export default function Contact() {
           </div>
 
           <div className="lg:col-span-7">
-            <ContactForm fallbackEmail={profile.email} />
+            <ContactForm
+              fallbackEmail={profile.email}
+              whatsappNumber={profile.whatsappNumber}
+            />
           </div>
         </div>
       </div>

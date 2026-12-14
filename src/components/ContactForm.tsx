@@ -6,12 +6,14 @@ import {
   CheckCircle2,
   Loader2,
   Mail,
+  MessageCircle,
   RotateCcw,
   Send,
 } from "lucide-react";
 
 interface ContactFormProps {
   fallbackEmail: string;
+  whatsappNumber: string;
 }
 
 interface FormValues {
@@ -65,7 +67,35 @@ function buildMailtoHref(
   return `mailto:${fallbackEmail}?${params.toString().replace(/\+/g, "%20")}`;
 }
 
-export default function ContactForm({ fallbackEmail }: ContactFormProps) {
+function buildWhatsAppHref(
+  whatsappNumber: string,
+  values: Pick<FormValues, "name" | "email" | "subject" | "message">,
+): string {
+  const name = values.name.trim();
+  const email = values.email.trim();
+  const subject = values.subject.trim();
+  const message = values.message.trim();
+
+  if (!name && !subject && !message) {
+    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      "Hi Ijharul, I came across your portfolio and would like to connect.",
+    )}`;
+  }
+
+  const lines = [
+    name ? `Hi Ijharul, I'm ${name}.` : "Hi Ijharul,",
+    subject ? `Subject: ${subject}` : "",
+    message,
+    email ? `Email: ${email}` : "",
+  ].filter(Boolean);
+
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n\n"))}`;
+}
+
+export default function ContactForm({
+  fallbackEmail,
+  whatsappNumber,
+}: ContactFormProps) {
   const [values, setValues] = useState<FormValues>(initialValues);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [feedback, setFeedback] = useState("");
@@ -160,6 +190,7 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
 
   const isSubmitting = status === "submitting";
   const mailtoHref = buildMailtoHref(fallbackEmail, values);
+  const whatsappHref = buildWhatsAppHref(whatsappNumber, values);
 
   const inputClass =
     "mt-1.5 block w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-subtle transition-colors hover:border-border-strong focus:border-accent disabled:cursor-not-allowed disabled:opacity-60";
@@ -291,10 +322,16 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
         />
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-        <p className="font-mono text-xs text-subtle">
-          Direct to {fallbackEmail}
-        </p>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-border-strong bg-background px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent sm:w-auto"
+        >
+          <MessageCircle className="h-4 w-4 text-accent" aria-hidden="true" />
+          <span>Open in WhatsApp</span>
+        </a>
 
         <button
           type="submit"
@@ -341,13 +378,24 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
               />
               <div className="space-y-3">
                 <p className="text-muted">{feedback}</p>
-                <a
-                  href={mailtoHref}
-                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
-                >
-                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Open in Email App</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Open in WhatsApp</span>
+                  </a>
+                  <a
+                    href={mailtoHref}
+                    className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-background px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:border-foreground"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Open in Email App</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -372,10 +420,18 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
                     <span>Retry</span>
                   </button>
                   <a
-                    href={mailtoHref}
-                    className="text-xs font-medium text-accent underline underline-offset-4 hover:text-accent-hover"
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-accent underline underline-offset-4 hover:text-accent-hover"
                   >
-                    Or open in email app
+                    Open in WhatsApp
+                  </a>
+                  <a
+                    href={mailtoHref}
+                    className="text-xs font-medium text-muted underline underline-offset-4 hover:text-foreground"
+                  >
+                    Open in Email App
                   </a>
                 </div>
               </div>

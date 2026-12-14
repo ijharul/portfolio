@@ -99,6 +99,9 @@ export const profile = {
   email: "haqueijharul0786@gmail.com",
   phone: "+91 76349 27980",
   phoneHref: "tel:+917634927980",
+  whatsappNumber: "917634927980",
+  whatsappUrl:
+    "https://wa.me/917634927980?text=Hi%20Ijharul%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect.",
   availability: "Open for Internship & Full-Time Roles",
   currentRoleBadge: "Software Engineer Intern · YoForex, Kolkata",
   portrait: "/Ijharul-profile.jpg",

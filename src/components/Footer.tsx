@@ -4,6 +4,7 @@ const footerLinks = [
   { label: "GitHub", href: profile.social.github, external: true },
   { label: "LinkedIn", href: profile.social.linkedin, external: true },
   { label: "LeetCode", href: profile.social.leetcode, external: true },
+  { label: "WhatsApp", href: profile.whatsappUrl, external: true },
   { label: "Email", href: `mailto:${profile.email}`, external: false },
   { label: "Resume", href: profile.resumeUrl, external: true },
 ] as const;
